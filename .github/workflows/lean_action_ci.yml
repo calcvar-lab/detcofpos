@@ -1,0 +1,28 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+      - name: Check axioms of the main theorems
+        run: |
+          lake env lean scripts/CheckAxioms.lean > axioms.txt
+          cat axioms.txt
+          if tr "\n" " " < axioms.txt | grep -oE "\[[^]]*\]" | tr -d "[]" | tr "," "\n" | grep -vE "^ *(propext|Classical.choice|Quot.sound) *$"; then exit 1; fi
+      - name: Check that no proof is left incomplete
+        run: |
+          # mentions inside backquotes (docstrings) are ignored
+          if grep -rnwE "sorry|admit|native_decide" DetCofPos DetCofPos.lean | grep -vE '`(sorry|admit|native_decide)`'; then exit 1; fi
+          if grep -rnE "^\s*axiom " DetCofPos DetCofPos.lean; then exit 1; fi

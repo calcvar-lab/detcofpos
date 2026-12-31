@@ -1,0 +1,74 @@
+# Metadata of the Lean formalization accompanying the paper.
+paper:
+  title: "Lower semicontinuity and relaxation under the positive determinant constraint in dimension three"
+  authors:
+    - "Omar Anza Hafsa"
+    - "Jean-Philippe Mandallena"
+
+repository:
+  version: "v1.0"
+
+licenses:
+  paper: "CC-BY-4.0"             # paper/LICENSE
+  visual-paper: "CC-BY-4.0"      # visual-paper/LICENSE; vendor/ keeps the MIT license of KaTeX
+  lean: "Apache-2.0"             # lean/LICENSE, lean/NOTICE
+
+lean:
+  directory: "lean"
+  library: "DetCofPos"
+  toolchain: "leanprover/lean4:v4.33.0"
+  mathlib:
+    rev: "v4.33.0"
+    commit: "db584cd6d46c92f209a44c0f1c829460d327499d"
+  build: ["lake exe cache get", "lake build"]
+  axiom_check: "lake env lean scripts/CheckAxioms.lean"
+  allowed_axioms: ["propext", "Classical.choice", "Quot.sound"]
+  sorry_free: true
+  correspondence: "lean/REGISTRY.md"
+
+main_results:
+  - paper: "Theorem 1 (i) (free cell value)"
+    lean: "DetCofPos.corollary_relB"
+    file: "lean/DetCofPos/Final.lean"
+  - paper: "Theorem 1 (ii) (weak lower semicontinuity)"
+    lean: "DetCofPos.corollary_lsc"
+    file: "lean/DetCofPos/Final.lean"
+  - paper: "Theorem 1 (iii) (necessary and sufficient condition)"
+    lean: "DetCofPos.Paper.lsc_iff"
+    file: "lean/DetCofPos/Paper/Necessity.lean"
+  - paper: "Corollary 1 (i) (existence of minimizers)"
+    lean: "DetCofPos.Paper.exists_minimizer"
+    file: "lean/DetCofPos/Paper/Existence.lean"
+  - paper: "Corollary 1 (ii) (sign of the determinant)"
+    lean: "DetCofPos.Paper.det_pos_of_minimizer"
+    file: "lean/DetCofPos/Paper/Existence.lean"
+  - paper: "Corollary 2 (cell value: free cell value, regularity, maximality)"
+    lean: "DetCofPos.Paper.envelope"
+    file: "lean/DetCofPos/Paper/Envelope.lean"
+  - paper: "Corollary 3 (i) (strong convergence in L^p)"
+    lean: "DetCofPos.Paper.strong_liminf"
+    file: "lean/DetCofPos/Paper/Strong.lean"
+  - paper: "Corollary 3 (ii) (minimizers of the relaxed energy with a force)"
+    lean: "DetCofPos.Paper.relaxed_min"
+    file: "lean/DetCofPos/Paper/Strong.lean"
+  - paper: "Example 2 (a density which is not polyconvex)"
+    lean: "DetCofPos.Paper.exists_nonpolyconvex"
+    file: "lean/DetCofPos/Paper/Nonpoly.lean"
+  - paper: "Example 3 (a frame-indifferent density)"
+    lean: "DetCofPos.Paper.exists_frameIndifferent_of"
+    file: "lean/DetCofPos/Paper/Objective.lean"
+  - paper: "Theorem 2 (relaxation)"
+    lean: "DetCofPos.Paper.relax"
+    file: "lean/DetCofPos/Paper/Relax.lean"
+  - paper: "Theorem 3 (reduction to the extension estimate)"
+    lean: "DetCofPos.rtFilling"
+    file: "lean/DetCofPos/RT/Theorem.lean"
+  - paper: "Theorem 4 (extension estimate)"
+    lean: "DetCofPos.corollary_iSup"
+    file: "lean/DetCofPos/Final.lean"
+  - paper: "Proposition 1 (lower semicontinuity from the free cell value)"
+    lean: "DetCofPos.lsc_of_relB_eq"
+    file: "lean/DetCofPos/Lsc.lean"
+  - paper: "Remark 3 (equivalence without growth or coercivity)"
+    lean: "DetCofPos.Paper.cellB_eq_iff_lsc"
+    file: "lean/DetCofPos/Paper/General.lean"

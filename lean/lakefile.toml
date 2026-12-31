@@ -1,0 +1,19 @@
+name = "detcofpos"
+version = "1.0.0"
+keywords = ["math"]
+defaultTargets = ["DetCofPos"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.0"
+
+[[lean_lib]]
+name = "DetCofPos"

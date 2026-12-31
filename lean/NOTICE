@@ -1,0 +1,65 @@
+Lower semicontinuity and relaxation under the positive determinant constraint in dimension three:
+Lean formalization (library DetCofPos)
+
+Copyright 2026 Omar Anza Hafsa and Jean-Philippe Mandallena
+
+Licensed under the Apache License, Version 2.0 (see `LICENSE`).
+
+This project contains code copied from other Lean projects.
+
+`DetCofPos/Common/Sobolev.lean` copies definitions, unchanged up to the namespace, from
+`BoundedDistortion/Common/Sobolev.lean` of the project Bounded-distortion-lean. That file copies
+them from the Lean formalization of
+
+  Homogenization of nonconvex unbounded integrals beyond convex growth
+  Copyright 2026 Omar Anza Hafsa, Adel Hachache, Mohamed Lamine Leghmizi,
+                 Jean-Philippe Mandallena
+  Licensed under the Apache License, Version 2.0 (see `third_party/Homogenization-LICENSE`),
+
+and from the public repository calcvar-lab/membrane-det-positive
+(`lean/BenBelgacemBennequin/IntroStatement.lean`).
+
+`DetCofPos/Density.lean`: `frob`, `frob_mul_le` and `one_add_Hr_mul_le` come from
+`BoundedDistortion/Distortion.lean` of Bounded-distortion-lean. `hasWeakGrad_of_contDiff` is adapted
+from `Homogenization/AffSobolev.lean` of the first project above (Apache License 2.0).
+
+`DetCofPos/Common/WeakCalculus.lean`, `DetCofPos/External/NullLagrangian.lean`,
+`DetCofPos/External/GlobalDeterminant.lean`, `DetCofPos/External/WeakDeterminant.lean` and
+`DetCofPos/External/ClosureTools.lean` are copies, up to the namespace, of files of the same name in
+`BoundedDistortion/` (Bounded-distortion-lean). `DetCofPos/External/ClosureDet.lean` is a copy of the
+first part of `BoundedDistortion/Closure.lean`. `DetCofPos/Common/Mollify.lean` and
+`DetCofPos/Common/SobolevTools.lean` are adapted from the files of the same name in
+`BoundedDistortion/Common/`, where the exponent is 3.
+
+These files contain declarations of the first project above (Apache License 2.0):
+`HasWeakGrad.bump_test_identity` (unchanged) and `fderiv_moll` (adapted) from
+`Homogenization/Mollify.lean`, `tsupport_fderiv_apply_subset` (unchanged) and
+`HasWeakGrad.smul_cutoff` (adapted) from `Homogenization/Cutoff.lean`.
+
+`DetCofPos/Poincare.lean`: the proof for smooth maps follows `Soboxmeasures/PoincareWirtinger.lean`, and
+`ae_lebesgue_point` follows `Soboxmeasures/LpDifferentiation.lean`, of the project
+Soboxmeasures-lean.
+
+`DetCofPos/External/Morrey.lean` is copied, up to the namespace, from `Homogenization/Morrey.lean`,
+`Homogenization/HomothetyMollify.lean` and `Homogenization/Basic.lean` of the first project above
+(Apache License 2.0, commit 1352a477dd2494bd3b59e14e2177ae5a972f704c); `setLIntegral_comp_homothety`
+has a new proof. In `DetCofPos/Analysis/LocLip.lean`, `lipschitzWith_hasWeakGrad` is copied from
+`Homogenization/AffSobolev.lean` of the same project and commit.
+
+`DetCofPos/Weak/` (except `Regime.lean` and `Fill.lean`) is adapted from Lean files written by the
+authors for an earlier version of this work.
+The term `|cof F|^s` is added, and the comments are translated.
+
+`DetCofPos/External/SphereEversion/` is a partial copy (31 files) of the repository
+
+  leanprover-community/sphere-eversion
+  https://github.com/leanprover-community/sphere-eversion
+  commit b914ed3c4c32d256747579d83a13342b0938fcd5 (Lean and Mathlib v4.33.0)
+  Licensed under the Apache License, Version 2.0 (see `third_party/SphereEversion-LICENSE`),
+
+the formalization by Patrick Massot, Floris van Doorn and Oliver Nash of the h-principle for open and
+ample first-order differential relations. Each file keeps its path in the repository, and the header
+of each file gives this path. Changes: the imports have the prefix `DetCofPos.External`, the notations
+are scoped in the namespace `SphereEversion`, a line on the origin is added, and two blocks of
+unfinished code that were commented out are removed. No statement and no proof is changed.
+`DetCofPos/RT/HPrinciple.lean` uses the local h-principle of `Local/HPrinciple.lean`.
