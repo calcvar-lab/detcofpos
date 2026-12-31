@@ -2,6 +2,7 @@ name: Lean Action CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -13,9 +14,16 @@ jobs:
         working-directory: lean
     steps:
       - uses: actions/checkout@v4
+      - name: Free disk space
+        working-directory: /
+        run: |
+          # Mathlib and the build files of the project need about 14 GB
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
+          use-github-cache: false
       - name: Check axioms of the main theorems
         run: |
           lake env lean scripts/CheckAxioms.lean > axioms.txt
